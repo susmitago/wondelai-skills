@@ -281,11 +281,15 @@ tr:hover {
 
 **Sortable columns:**
 ```html
-<th>
-  Revenue
-  <button aria-label="Sort by revenue">▼</button>
+<th aria-sort="descending">
+  <button>
+    Revenue
+    <svg aria-hidden="true" width="16" height="16"><use href="#icon-chevron-down" /></svg>
+  </button>
 </th>
 ```
+
+Take the arrow from your icon set: the size and baseline of a text glyph such as ▼ depend on the fallback font. Set `aria-sort` on the sorted column only, and update it with the icon.
 
 **Sticky headers:**
 ```css

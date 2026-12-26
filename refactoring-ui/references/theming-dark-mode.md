@@ -111,8 +111,8 @@ Create 9-10 shades from near-black to near-white:
 --gray-800: #27272a;  /* Elevated surfaces */
 --gray-700: #3f3f46;  /* Borders, dividers */
 --gray-600: #52525b;  /* Disabled states */
---gray-500: #71717a;  /* Placeholder text */
---gray-400: #a1a1aa;  /* Secondary text */
+--gray-500: #71717a;  /* Icons and decoration only; under 4.5:1 as text on the surfaces above */
+--gray-400: #a1a1aa;  /* Secondary and placeholder text */
 --gray-300: #d4d4d8;  /* Primary text (alt) */
 --gray-200: #e4e4e7;  /* Headings */
 --gray-100: #f4f4f5;  /* Emphasis text */

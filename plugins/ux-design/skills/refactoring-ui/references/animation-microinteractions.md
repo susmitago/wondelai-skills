@@ -365,16 +365,28 @@ Small animations that provide feedback and delight.
 ### Respect User Preferences
 
 ```css
+.panel {
+  transform: translateX(-100%);
+  opacity: 0;
+  visibility: hidden;  /* Closed: out of the tab order and the accessibility tree */
+  transition: transform 300ms ease-out, opacity 200ms ease-out, visibility 0s 300ms;
+}
+.panel.is-open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;  /* Visible at once on open */
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .panel {
+    transform: none;                                         /* Both states stay in place */
+    transition: opacity 150ms ease-out, visibility 0s 150ms; /* Only the fade is left */
   }
 }
 ```
+
+Reduced motion means less movement, not no animation. Drop slides, zooms and parallax per component, and keep the short fades that show a state changed. A global `transition-duration: 0.01ms !important` removes both.
 
 ### Provide Alternatives
 
